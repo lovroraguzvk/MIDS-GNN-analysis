@@ -193,7 +193,7 @@ class GraphVisualization:
                     thickness=15,
                     title=colorbar_title,
                     xanchor='left',
-                    titleside='right'
+                    # titleside='right'
                 ),
             ),
             text=self._get_setting('node_text'),
@@ -267,7 +267,7 @@ class GraphVisualization:
             # height=400 * self.scale,
             # width=450 * self.scale if showscale else 375 * self.scale,
             title='',
-            titlefont_size=8,
+            # titlefont_size=8,
             showlegend=False,
             hovermode='closest',
             margin=dict(b=5, l=0, r=0, t=40),

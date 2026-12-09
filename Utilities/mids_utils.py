@@ -4,7 +4,7 @@ from matplotlib import colormaps
 from matplotlib import pyplot as plt
 import torch
 import torch_geometric.utils as tg_utils
-from my_graphs_dataset import GraphDataset
+from my_graphs_dataset.my_graphs_dataset.dataset_loader import GraphDataset
 
 
 def find_MIDS(G):

@@ -18,7 +18,7 @@ import wandb
 from torch_geometric.data import Data
 from torch_geometric.loader import DataLoader
 
-from my_graphs_dataset import GraphDataset
+
 from MIDS_dataset import MIDSDataset, MIDSProbabilitiesDataset, MIDSLabelsDataset, inspect_dataset
 from Utilities.script_utils import print_dataset_splits
 from Utilities.mids_utils import check_MIDS_batch
@@ -790,7 +790,7 @@ if __name__ == "__main__":
             ## Dataset configuration
             "selected_extra_feature": "",
         }
-        run = main(global_config, eval_type, eval_target, args.no_wandb, args.best)
+        run = main(global_config, eval_type, eval_target, False, args.best)
         run.finish()
     else:
         run = main(None, eval_type, eval_target, False, args.best)

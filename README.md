@@ -91,3 +91,21 @@ The `analyze_runtimes.ipynb` notebook generates the results for Table II using t
 
 ## Detailed results (not included in the paper)
 Input the best model W&B run ID and run `analyze_detailed.ipynb`.
+
+---
+
+## Explainability analysis (fork by Lovro Raguž)
+
+This fork extends the original [MIDS-GNN](https://github.com/mkrizmancic/MIDS-GNN) repository with explainable-AI (xAI) analysis of the trained GraphSAGE MIDS model. It was done for the seminar *"Objašnjiva umjetna inteligencija u učenju na grafovima"* (Explainable AI in graph learning) at FER, University of Zagreb (mentor: prof. dr. sc. Stjepan Bogdan, 2026).
+
+| **File** | **Description** |
+|----------|-----------------|
+| `captum_expl.py` | Integrated Gradients (via Captum / PyG `CaptumExplainer`) - node-feature and neighbour attributions |
+| `test.py` | GraphMask explainer - per-layer edge importance on a selected graph |
+| `explanation.py` | GraphMask / attention explanation with Plotly graph visualisation |
+| `simple_gnn_wrapper.py` | Minimal model wrapper used for loading checkpoints |
+| `my_graphs_dataset/` | Vendored copy of [my_graphs_dataset](https://github.com/mkrizmancic/my_graphs_dataset) |
+
+Main findings: the model relies heavily on `degree` and `avg_neighbor_degree`; the sign of the IG total attribution matches the prediction for ~98.8 % of nodes; GraphMask shows the model uses mostly local structure.
+
+Note: the scripts expect the dataset file `MIDS_data.pt`; adjust the `ROOT` path at the top of each script.

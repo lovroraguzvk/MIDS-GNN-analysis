@@ -20,7 +20,7 @@ from torch_geometric.data import InMemoryDataset, Data
 
 import Utilities.mids_utils as mids_utils
 from Utilities.gnn_models import GNNWrapper, GATLinNet
-from my_graphs_dataset import GraphDataset
+from my_graphs_dataset.my_graphs_dataset.dataset_loader import GraphDataset
 
 
 BEST_MODEL_PATH = Path(__file__).parents[0] / "Models"
